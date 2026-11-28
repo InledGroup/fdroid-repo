@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795892738000,
+    "timestamp": 1795893281000,
     "version": 20002,
     "name": "Inled F-Droid",
     "icon": "icon.png",
@@ -21,7 +21,7 @@
         "Connectivity"
       ],
       "changelog": "https://github.com/Inled-Pulsar-OS/pulsar-phone/releases",
-      "suggestedVersionCode": "4",
+      "suggestedVersionCode": "5",
       "description": "Pulsar Phone connects your Android smartphone with Pulsar OS on your Linux PC.\n\nFeatures:\n* High-speed wireless screen mirroring with ultra-low latency\n* Synchronized stereo audio streaming between PC and phone\n* Remote multi-display desktop view and touch controls\n* Isolated Android application windowing on your PC desktop\n* Automatic zero-configuration network discovery via UDP beacons\n* Bidirectional notification sync and remote control\n",
       "issueTracker": "https://github.com/Inled-Pulsar-OS/pulsar-phone/issues",
       "license": "GPL-3.0-or-later",
@@ -29,14 +29,14 @@
       "sourceCode": "https://github.com/Inled-Pulsar-OS/pulsar-phone",
       "summary": "Seamless mobile and desktop integration and screen mirroring for Pulsar OS",
       "added": 1792745562000,
-      "icon": "es.inled.pulsarphone.4.png",
       "packageName": "es.inled.pulsarphone",
       "lastUpdated": 1792745562000,
       "localized": {
         "en-US": {
           "icon": "icon_RFgZsQ6sq9gfn_m58M1Kodh8szp3IAD8JtWjstWZFrI=.png"
         }
-      }
+      },
+      "icon": "es.inled.pulsarphone.png"
     },
     {
       "authorEmail": "pulsar@inled.es",
@@ -69,7 +69,7 @@
       {
         "added": 1792745562000,
         "apkName": "pulsar-phone.apk",
-        "hash": "3c3cb0d641317ccbee7fa7f6b97615af0770b69060e9f504c751ea66eb727391",
+        "hash": "6a0b92bd35fadbdeaf0035dd329a6db9372138a2e95e65f901fdaf79b1b53b12",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -79,9 +79,9 @@
           "x86_64"
         ],
         "packageName": "es.inled.pulsarphone",
-        "sig": "a6e716b280b927e60ab9ec9327972a92",
-        "signer": "af194074dfebc1bf5704dddc22e64df788f7bb6384c3664f3ae6d136a3e32b67",
-        "size": 21453311,
+        "sig": "61aa6075ce81121aade7336f4350d10d",
+        "signer": "dc3cffc5a186a212e3d3a5f1ff4a0d6e05723a712811eda1e8a0280c19a5b732",
+        "size": 19988623,
         "targetSdkVersion": 34,
         "uses-permission": [
           [
@@ -141,8 +141,8 @@
             null
           ]
         ],
-        "versionCode": 4,
-        "versionName": "1.0.3"
+        "versionCode": 5,
+        "versionName": "1.0.4"
       }
     ],
     "es.inled.sayri": [
