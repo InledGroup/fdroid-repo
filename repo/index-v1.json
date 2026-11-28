@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795893281000,
+    "timestamp": 1795900892000,
     "version": 20002,
     "name": "Inled F-Droid",
     "icon": "icon.png",
@@ -69,7 +69,7 @@
       {
         "added": 1792745562000,
         "apkName": "pulsar-phone.apk",
-        "hash": "6a0b92bd35fadbdeaf0035dd329a6db9372138a2e95e65f901fdaf79b1b53b12",
+        "hash": "1563351340b139d4b04af85ae600a1d3223ab7ed2699d3054b39f58809b370ad",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
