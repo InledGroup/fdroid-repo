@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1795868987000,
+    "timestamp": 1795892738000,
     "version": 20002,
     "name": "Inled F-Droid",
     "icon": "icon.png",
@@ -69,7 +69,7 @@
       {
         "added": 1792745562000,
         "apkName": "pulsar-phone.apk",
-        "hash": "e1b6a40f44c3b7ca5f74fabbb18ea199a9cf571d25e68bd9c588ce335063d832",
+        "hash": "3c3cb0d641317ccbee7fa7f6b97615af0770b69060e9f504c751ea66eb727391",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -79,9 +79,9 @@
           "x86_64"
         ],
         "packageName": "es.inled.pulsarphone",
-        "sig": "48f0de9a95811bc5496dccf2a2c4cb97",
-        "signer": "2a0793dd5f9a7db4d79c0150278194b74f7c8cd2a3237b516db19467cb9d810a",
-        "size": 21364115,
+        "sig": "a6e716b280b927e60ab9ec9327972a92",
+        "signer": "af194074dfebc1bf5704dddc22e64df788f7bb6384c3664f3ae6d136a3e32b67",
+        "size": 21453311,
         "targetSdkVersion": 34,
         "uses-permission": [
           [
@@ -110,6 +110,10 @@
           ],
           [
             "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
             null
           ],
           [
