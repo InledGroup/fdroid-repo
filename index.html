@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inled F-Droid · Pulsar OS Repository</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tailwind.css">
   <link rel="icon" type="image/png" href="icon.png">
   <style>
     body {
@@ -13,6 +13,11 @@
     }
     video::-webkit-media-controls-enclosure {
       border-radius: 0;
+    }
+    @media (max-width: 640px) {
+      main > div.grid { grid-template-columns: 1fr !important; }
+      #appsList { grid-template-columns: 1fr !important; }
+      header > span { display: none !important; }
     }
   </style>
 </head>
@@ -25,16 +30,21 @@
       alt="Inled"
       class="h-11 w-auto object-contain select-none"
     >
-    <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+    <span class="hidden sm:inline-flex rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
       Official InledGroup repository
     </span>
   </header>
 
-  <main class="w-full max-w-5xl bg-white border border-slate-200/90 rounded-2xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+  <main class="w-full max-w-5xl bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
 
-    <div class="text-center mb-7">
+    <div class="text-center mb-6">
       <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">F-Droid Repository</h1>
       <p class="text-xs md:text-sm text-slate-500 mt-1">Android apps for Pulsar OS and InledGroup.</p>
+    </div>
+
+    <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-800">
+      <strong class="font-semibold">Upgrade note:</strong> older Pulsar Phone builds were signed with a debug key.
+      Android will not update them in place — uninstall the old build once before installing v1.0.4.
     </div>
 
     <div class="grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
@@ -71,7 +81,7 @@
               id="qrCodeImg"
               src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732"
               alt="QR code for the repository URL"
-              class="w-32 h-32 rounded"
+              class="w-28 h-28 sm:w-32 sm:h-32 rounded"
             >
           </div>
           <span class="text-[11px] text-slate-500 mt-2.5 font-medium">Scan with F-Droid, Droid-ify, or Neo Store</span>
@@ -102,12 +112,11 @@
             <h2 id="appsTitle" class="text-sm font-bold text-slate-800">Apps in this repository</h2>
             <span id="appsCount" class="text-[11px] font-medium text-slate-400"></span>
           </div>
-          <div id="appsList" class="grid gap-3 sm:grid-cols-2">
+          <div id="appsList" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <p class="text-xs text-slate-400">Loading apps…</p>
           </div>
-          <p class="mt-2 text-[10px] leading-relaxed text-slate-400">
+          <p class="mt-2 text-[10px] text-slate-400">
             Versions come from the repository index (<code>repo/index-v1.json</code>).
-            If you installed an older Pulsar Phone build signed with a debug key, uninstall it once before installing the new version.
           </p>
         </section>
 
