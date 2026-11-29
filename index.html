@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inled F-Droid Repository</title>
+  <title>Inled F-Droid · Repositorio Pulsar OS</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/png" href="icon.png">
   <style>
@@ -80,6 +80,50 @@
       </a>
     </div>
 
+    <!-- Apps in this repository -->
+    <section class="mt-7" aria-labelledby="appsTitle">
+      <div class="flex items-baseline justify-between gap-3 mb-3">
+        <h2 id="appsTitle" class="text-[11px] font-bold text-slate-500 tracking-wider uppercase">
+          Aplicaciones del repositorio
+        </h2>
+        <span id="appsCount" class="text-[10px] font-medium text-slate-400"></span>
+      </div>
+      <div id="appsList" class="space-y-2.5">
+        <p class="text-xs text-slate-400">Cargando aplicaciones…</p>
+      </div>
+      <p class="mt-2 text-[10px] text-slate-400">
+        Versiones leídas del índice del repositorio (<code>repo/index-v1.json</code>).
+        Si instalaste una versión antigua de Pulsar Phone firmada con clave debug, desinstálala antes de instalar la nueva.
+      </p>
+    </section>
+
+    <!-- How-to video -->
+    <section class="mt-7" aria-labelledby="videoTitle">
+      <h2 id="videoTitle" class="text-[11px] font-bold text-slate-500 tracking-wider uppercase mb-3">
+        Cómo configurar el repo en Droid-ify
+      </h2>
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-black shadow-sm">
+        <video 
+          controls 
+          playsinline 
+          preload="metadata" 
+          class="w-full aspect-video object-contain"
+        >
+          <source src="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este vídeo.
+        </video>
+      </div>
+      <a 
+        href="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4" 
+        target="_blank" 
+        rel="noopener"
+        class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline decoration-slate-300 underline-offset-2"
+      >
+        Abrir vídeo en una pestaña nueva
+        <svg class="w-3 h-3 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h7m0 0v7m0-7L11 16"/></svg>
+      </a>
+    </section>
+
     <!-- Fingerprint / Details -->
     <div class="mt-6 pt-5 border-t border-slate-100 text-left">
       <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Fingerprint (SHA-256)</span>
@@ -99,6 +143,111 @@
 
   <script>
     const fullRepoUrl = "https://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732";
+
+    // Snapshot shown immediately, then replaced by the live F-Droid index.
+    const FALLBACK_INDEX = {
+      apps: [
+        {
+          name: "Pulsar Phone",
+          packageName: "es.inled.pulsarphone",
+          summary: "Seamless mobile and desktop integration and screen mirroring for Pulsar OS",
+          icon: "es.inled.pulsarphone.2.png"
+        },
+        {
+          name: "Sayri Mobile",
+          packageName: "es.inled.sayri",
+          summary: "The AI Operating System Copilot on Android, synchronized with Pulsar OS",
+          icon: "es.inled.sayri.png"
+        }
+      ],
+      packages: {
+        "es.inled.pulsarphone": [
+          { versionName: "1.0.1", versionCode: 2, apkName: "pulsar-phone.apk" }
+        ],
+        "es.inled.sayri": [
+          { versionName: "0.1.2", versionCode: 2, apkName: "sayri-mobile-release.apk" }
+        ]
+      }
+    };
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function latestVersion(index, packageName) {
+      const versions = (index.packages && index.packages[packageName]) || [];
+      return versions.reduce((best, current) => {
+        const currentCode = Number(current.versionCode || 0);
+        const bestCode = Number(best && best.versionCode || 0);
+        return !best || currentCode > bestCode ? current : best;
+      }, null);
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      const mb = bytes / (1024 * 1024);
+      return `${mb >= 10 ? mb.toFixed(0) : mb.toFixed(1)} MB`;
+    }
+
+    function renderApps(index) {
+      const container = document.getElementById("appsList");
+      const apps = [...(index.apps || [])].sort((a, b) =>
+        (a.name || a.packageName || "").localeCompare(b.name || b.packageName || "")
+      );
+
+      document.getElementById("appsCount").textContent = `${apps.length} app${apps.length === 1 ? "" : "s"}`;
+      container.innerHTML = "";
+
+      if (!apps.length) {
+        container.innerHTML = '<p class="text-xs text-slate-400">No hay aplicaciones publicadas.</p>';
+        return;
+      }
+
+      apps.forEach(app => {
+        const pkg = app.packageName || "";
+        const version = latestVersion(index, pkg);
+        const versionLabel = version
+          ? `v${esc(version.versionName || version.versionCode)}` +
+            (version.versionCode ? ` · build ${esc(version.versionCode)}` : "")
+          : "versión desconocida";
+        const apkName = version && version.apkName ? version.apkName : `${pkg}.apk`;
+        const apkUrl = `repo/${encodeURIComponent(apkName)}`;
+        const iconUrl = app.icon ? `repo/icons/${encodeURIComponent(app.icon)}` : "icon.png";
+        const size = version && version.size ? ` · ${formatSize(version.size)}` : "";
+
+        const card = document.createElement("article");
+        card.className = "flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3";
+        card.innerHTML = `
+          <img class="h-11 w-11 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5"
+               src="${esc(iconUrl)}" alt="">
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-semibold text-slate-900">${esc(app.name || pkg)}</p>
+            <p class="text-[10px] font-medium text-slate-500">${versionLabel}${size}</p>
+            <p class="mt-0.5 truncate text-[11px] text-slate-400">${esc(app.summary || pkg)}</p>
+          </div>
+          <a class="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-slate-800 hover:bg-slate-900 hover:text-white"
+             href="${esc(apkUrl)}" download="${esc(apkName)}" aria-label="Descargar ${esc(app.name || pkg)}">
+            Descargar
+          </a>
+        `;
+
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => { img.src = "icon.png"; }, { once: true });
+        container.appendChild(card);
+      });
+    }
+
+    renderApps(FALLBACK_INDEX);
+
+    fetch("repo/index-v1.json", { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(data => renderApps(data))
+      .catch(() => { /* keep the fallback list visible */ });
 
     function copyRepoUrl() {
       navigator.clipboard.writeText(fullRepoUrl).then(() => {
