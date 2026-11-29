@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inled F-Droid · Repositorio Pulsar OS</title>
+  <title>Inled F-Droid · Pulsar OS Repository</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/png" href="icon.png">
   <style>
@@ -11,134 +11,140 @@
       background-color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
+    video::-webkit-media-controls-enclosure {
+      border-radius: 0;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between items-center px-4 py-10 text-slate-800 selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col items-center px-4 py-8 md:py-12 text-slate-800 selection:bg-sky-500 selection:text-white">
 
-  <!-- Top Brand Logo -->
-  <header class="w-full max-w-md flex flex-col items-center pt-2 pb-6">
-    <img 
-      src="inled_logo.png" 
-      alt="Inled" 
-      class="h-12 w-auto object-contain select-none"
+  <!-- Top Brand -->
+  <header class="w-full max-w-5xl flex items-center justify-between gap-4 pb-6">
+    <img
+      src="inled_logo.png"
+      alt="Inled"
+      class="h-11 w-auto object-contain select-none"
     >
+    <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+      Official InledGroup repository
+    </span>
   </header>
 
-  <!-- Main Clean Card -->
-  <main class="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl p-7 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-    
-    <div class="text-center mb-6">
-      <h1 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">F-Droid Repository</h1>
-      <p class="text-xs md:text-sm text-slate-500 mt-1">Official Android application repository by InledGroup.</p>
+  <main class="w-full max-w-5xl bg-white border border-slate-200/90 rounded-2xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+
+    <div class="text-center mb-7">
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">F-Droid Repository</h1>
+      <p class="text-xs md:text-sm text-slate-500 mt-1">Android apps for Pulsar OS and InledGroup.</p>
     </div>
 
-    <!-- Repository URL input -->
-    <div class="mb-5">
-      <label for="repoInput" class="block text-[11px] font-bold text-slate-500 tracking-wider uppercase mb-1.5">
-        REPOSITORY URL
-      </label>
-      <div class="flex items-center justify-between border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white shadow-sm focus-within:border-slate-800 transition">
-        <input 
-          type="text" 
-          id="repoInput" 
-          readonly 
-          value="https://fdroid.inled.es/repo" 
-          class="w-full text-xs font-mono text-slate-800 bg-transparent outline-none select-all"
+    <div class="grid gap-7 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+
+      <!-- Left: add the repository -->
+      <section class="space-y-5" aria-labelledby="setupTitle">
+        <h2 id="setupTitle" class="sr-only">Add this repository</h2>
+
+        <div>
+          <label for="repoInput" class="block text-[11px] font-bold text-slate-500 tracking-wider uppercase mb-1.5">
+            Repository URL
+          </label>
+          <div class="flex items-center justify-between border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white shadow-sm focus-within:border-slate-800 transition">
+            <input
+              type="text"
+              id="repoInput"
+              readonly
+              value="https://fdroid.inled.es/repo"
+              class="w-full text-xs font-mono text-slate-800 bg-transparent outline-none select-all"
+            >
+            <button
+              id="btnCopy"
+              onclick="copyRepoUrl()"
+              class="ml-2 text-xs font-semibold text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 transition shrink-0"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center justify-center p-4 border border-slate-200 rounded-xl bg-slate-50/60">
+          <div class="bg-white p-2 rounded-lg border border-slate-200/80 shadow-sm">
+            <img
+              id="qrCodeImg"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732"
+              alt="QR code for the repository URL"
+              class="w-32 h-32 rounded"
+            >
+          </div>
+          <span class="text-[11px] text-slate-500 mt-2.5 font-medium">Scan with F-Droid, Droid-ify, or Neo Store</span>
+        </div>
+
+        <a
+          id="btnFdroid"
+          href="fdroidrepos://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732"
+          class="w-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-medium text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition"
         >
-        <button 
-          id="btnCopy" 
-          onclick="copyRepoUrl()" 
-          class="ml-2 text-xs font-semibold text-slate-700 hover:text-slate-900 px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 border border-slate-200 transition shrink-0"
-        >
-          Copy
-        </button>
+          <span>Add to F-Droid</span>
+          <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+
+        <div class="pt-4 border-t border-slate-100 text-left">
+          <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Fingerprint (SHA-256)</span>
+          <p class="text-[10px] font-mono text-slate-600 break-all select-all bg-slate-50 p-2 rounded-lg border border-slate-200">
+            DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732
+          </p>
+        </div>
+      </section>
+
+      <!-- Right: apps and video -->
+      <div class="space-y-6">
+
+        <section aria-labelledby="appsTitle">
+          <div class="flex items-baseline justify-between gap-3 mb-3">
+            <h2 id="appsTitle" class="text-sm font-bold text-slate-800">Apps in this repository</h2>
+            <span id="appsCount" class="text-[11px] font-medium text-slate-400"></span>
+          </div>
+          <div id="appsList" class="grid gap-3 sm:grid-cols-2">
+            <p class="text-xs text-slate-400">Loading apps…</p>
+          </div>
+          <p class="mt-2 text-[10px] leading-relaxed text-slate-400">
+            Versions come from the repository index (<code>repo/index-v1.json</code>).
+            If you installed an older Pulsar Phone build signed with a debug key, uninstall it once before installing the new version.
+          </p>
+        </section>
+
+        <section aria-labelledby="videoTitle">
+          <div class="flex items-baseline justify-between gap-3 mb-3">
+            <h2 id="videoTitle" class="text-sm font-bold text-slate-800">How to add the repo in Droid-ify</h2>
+            <span class="text-[10px] text-slate-400">Tap to go fullscreen</span>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-black shadow-sm">
+            <video
+              id="howToVideo"
+              controls
+              playsinline
+              preload="metadata"
+              class="w-full aspect-video object-contain cursor-pointer"
+            >
+              <source src="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4" type="video/mp4">
+              Your browser cannot play this video.
+            </video>
+          </div>
+          <a
+            href="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4"
+            target="_blank"
+            rel="noopener"
+            class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline decoration-slate-300 underline-offset-2"
+          >
+            Open video in a new tab
+            <svg class="w-3 h-3 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h7m0 0v7m0-7L11 16"/></svg>
+          </a>
+        </section>
+
       </div>
     </div>
-
-    <!-- QR Code Container -->
-    <div class="flex flex-col items-center justify-center p-4 border border-slate-200 rounded-xl bg-slate-50/60 mb-5">
-      <div class="bg-white p-2 rounded-lg border border-slate-200/80 shadow-sm">
-        <img 
-          id="qrCodeImg" 
-          src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732" 
-          alt="QR Code" 
-          class="w-36 h-36 rounded"
-        >
-      </div>
-      <span class="text-[11px] text-slate-500 mt-2.5 font-medium">Scan with F-Droid, Droid-ify, or Neo Store</span>
-    </div>
-
-    <!-- Primary Action Button -->
-    <div class="space-y-2.5">
-      <a 
-        id="btnFdroid" 
-        href="fdroidrepos://fdroid.inled.es/repo?fingerprint=DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732" 
-        class="w-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-medium text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-sm transition"
-      >
-        <span>Add to F-Droid</span>
-        <svg class="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <!-- Apps in this repository -->
-    <section class="mt-7" aria-labelledby="appsTitle">
-      <div class="flex items-baseline justify-between gap-3 mb-3">
-        <h2 id="appsTitle" class="text-[11px] font-bold text-slate-500 tracking-wider uppercase">
-          Aplicaciones del repositorio
-        </h2>
-        <span id="appsCount" class="text-[10px] font-medium text-slate-400"></span>
-      </div>
-      <div id="appsList" class="space-y-2.5">
-        <p class="text-xs text-slate-400">Cargando aplicaciones…</p>
-      </div>
-      <p class="mt-2 text-[10px] text-slate-400">
-        Versiones leídas del índice del repositorio (<code>repo/index-v1.json</code>).
-        Si instalaste una versión antigua de Pulsar Phone firmada con clave debug, desinstálala antes de instalar la nueva.
-      </p>
-    </section>
-
-    <!-- How-to video -->
-    <section class="mt-7" aria-labelledby="videoTitle">
-      <h2 id="videoTitle" class="text-[11px] font-bold text-slate-500 tracking-wider uppercase mb-3">
-        Cómo configurar el repo en Droid-ify
-      </h2>
-      <div class="overflow-hidden rounded-xl border border-slate-200 bg-black shadow-sm">
-        <video 
-          controls 
-          playsinline 
-          preload="metadata" 
-          class="w-full aspect-video object-contain"
-        >
-          <source src="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4" type="video/mp4">
-          Tu navegador no puede reproducir este vídeo.
-        </video>
-      </div>
-      <a 
-        href="https://hosted.inled.es/cdn/fdroid-repo-how-to.mp4" 
-        target="_blank" 
-        rel="noopener"
-        class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline decoration-slate-300 underline-offset-2"
-      >
-        Abrir vídeo en una pestaña nueva
-        <svg class="w-3 h-3 fill-none stroke-current stroke-2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h7m0 0v7m0-7L11 16"/></svg>
-      </a>
-    </section>
-
-    <!-- Fingerprint / Details -->
-    <div class="mt-6 pt-5 border-t border-slate-100 text-left">
-      <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">Fingerprint (SHA-256)</span>
-      <p class="text-[10px] font-mono text-slate-600 break-all select-all bg-slate-50 p-2 rounded-lg border border-slate-200">
-        DC3CFFC5A186A212E3D3A5F1FF4A0D6E05723A712811EDA1E8A0280C19A5B732
-      </p>
-    </div>
-
   </main>
 
-  <!-- Clean Footer -->
-  <footer class="w-full max-w-md text-center py-6">
-    <p class="text-xs text-slate-400 font-medium">
-      Licensed under MIT-INLED
-    </p>
+  <footer class="w-full max-w-5xl text-center py-6">
+    <p class="text-xs text-slate-400 font-medium">Licensed under MIT-INLED</p>
   </footer>
 
   <script>
@@ -156,7 +162,7 @@
         {
           name: "Sayri Mobile",
           packageName: "es.inled.sayri",
-          summary: "The AI Operating System Copilot on Android, synchronized with Pulsar OS",
+          summary: "The AI operating system copilot on Android, synchronized with Pulsar OS",
           icon: "es.inled.sayri.png"
         }
       ],
@@ -201,7 +207,7 @@
       container.innerHTML = "";
 
       if (!apps.length) {
-        container.innerHTML = '<p class="text-xs text-slate-400">No hay aplicaciones publicadas.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-400">No apps published.</p>';
         return;
       }
 
@@ -211,25 +217,27 @@
         const versionLabel = version
           ? `v${esc(version.versionName || version.versionCode)}` +
             (version.versionCode ? ` · build ${esc(version.versionCode)}` : "")
-          : "versión desconocida";
+          : "version unknown";
         const apkName = version && version.apkName ? version.apkName : `${pkg}.apk`;
         const apkUrl = `repo/${encodeURIComponent(apkName)}`;
         const iconUrl = app.icon ? `repo/icons/${encodeURIComponent(app.icon)}` : "icon.png";
         const size = version && version.size ? ` · ${formatSize(version.size)}` : "";
 
         const card = document.createElement("article");
-        card.className = "flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3";
+        card.className = "flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3";
         card.innerHTML = `
-          <img class="h-11 w-11 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5"
-               src="${esc(iconUrl)}" alt="">
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-semibold text-slate-900">${esc(app.name || pkg)}</p>
-            <p class="text-[10px] font-medium text-slate-500">${versionLabel}${size}</p>
-            <p class="mt-0.5 truncate text-[11px] text-slate-400">${esc(app.summary || pkg)}</p>
+          <div class="flex items-center gap-3 min-w-0">
+            <img class="h-11 w-11 shrink-0 rounded-xl border border-slate-200 bg-white object-contain p-0.5"
+                 src="${esc(iconUrl)}" alt="">
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-semibold text-slate-900">${esc(app.name || pkg)}</p>
+              <p class="text-[10px] font-medium text-slate-500">${versionLabel}${size}</p>
+              <p class="mt-0.5 truncate text-[11px] text-slate-400">${esc(app.summary || pkg)}</p>
+            </div>
           </div>
-          <a class="shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-slate-800 hover:bg-slate-900 hover:text-white"
-             href="${esc(apkUrl)}" download="${esc(apkName)}" aria-label="Descargar ${esc(app.name || pkg)}">
-            Descargar
+          <a class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-[11px] font-semibold text-slate-800 shadow-sm transition hover:border-slate-800 hover:bg-slate-900 hover:text-white"
+             href="${esc(apkUrl)}" download="${esc(apkName)}" aria-label="Download ${esc(app.name || pkg)}">
+            Download APK
           </a>
         `;
 
@@ -260,6 +268,32 @@
         }, 2000);
       });
     }
+
+    // Video: tap to go fullscreen, pause/end to return to the page.
+    const howToVideo = document.getElementById("howToVideo");
+
+    function enterFullscreen() {
+      if (document.fullscreenElement === howToVideo) return;
+      if (howToVideo.requestFullscreen) {
+        howToVideo.requestFullscreen().catch(() => {});
+      } else if (howToVideo.webkitEnterFullscreen) {
+        howToVideo.webkitEnterFullscreen();
+      }
+    }
+
+    function exitFullscreen() {
+      if (document.fullscreenElement !== howToVideo) return;
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      }
+    }
+
+    howToVideo.addEventListener("click", enterFullscreen);
+    howToVideo.addEventListener("play", enterFullscreen);
+    howToVideo.addEventListener("pause", exitFullscreen);
+    howToVideo.addEventListener("ended", exitFullscreen);
   </script>
 </body>
 </html>
