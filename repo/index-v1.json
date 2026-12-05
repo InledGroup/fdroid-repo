@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1796474610000,
+    "timestamp": 1796497495000,
     "version": 20002,
     "name": "Inled F-Droid",
     "icon": "icon.png",
@@ -69,7 +69,7 @@
       {
         "added": 1792745562000,
         "apkName": "pulsar-phone.apk",
-        "hash": "21d216b35e60983df3795222292ebae2bf60253b9b2fbbe0e768954ddb9c7aa0",
+        "hash": "2d7f17a222a749bf014da22dc55be456e12a605046384ded5dbd84b865b9d9b5",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -81,7 +81,7 @@
         "packageName": "es.inled.pulsarphone",
         "sig": "61aa6075ce81121aade7336f4350d10d",
         "signer": "dc3cffc5a186a212e3d3a5f1ff4a0d6e05723a712811eda1e8a0280c19a5b732",
-        "size": 19988623,
+        "size": 19992719,
         "targetSdkVersion": 34,
         "uses-permission": [
           [
@@ -114,6 +114,22 @@
           ],
           [
             "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
             null
           ],
           [
